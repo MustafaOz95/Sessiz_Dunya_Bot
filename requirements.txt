@@ -1,4 +1,15 @@
-python-telegram-bot>=20.0
-openai-whisper
-pytest
-ffmpeg-python
+# Telegram Bot
+python-telegram-bot>=20.7,<22.0
+
+# Ortam değişkenleri
+python-dotenv>=1.0.0
+
+# Ses tanıma (Speech-to-Text)
+openai-whisper>=20231117
+
+# FFmpeg Python binding
+ffmpeg-python>=0.2.0
+
+# Test
+pytest>=7.4.0
+pytest-asyncio>=0.21.0

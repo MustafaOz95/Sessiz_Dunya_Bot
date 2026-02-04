@@ -86,6 +86,10 @@ def main():
     """Bot ana fonksiyonu."""
     setup_logging()
     
+    # Ortam değişkenlerini doğrula (opsiyonel debug çıktısı)
+    from config.config import verify_environment
+    verify_environment()
+    
     # Veritabanını başlat
     try:
         _init_db()
@@ -93,9 +97,9 @@ def main():
     except Exception as e:
         logger.error(f"❌ Veritabanı başlatılamadı: {e}")
 
-    # Token kontrolü
+    # Token kontrolü (config.py'de zaten doğrulandı, burada ekstra güvenlik)
     if not TOKEN:
-        logger.error("❌ TOKEN bulunamadı! config/config.py dosyasını kontrol edin.")
+        logger.error("❌ TOKEN bulunamadı! .env dosyasını kontrol edin.")
         return
 
     # Uygulama oluştur
